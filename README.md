@@ -447,4 +447,190 @@ Investigate how increasing the number of training observations influences model 
 - Calculate training and CV RMSE for each subset.
 - Maintain a fixed cross-validation set.
 - Generate learning curves.
-- Examine the
+- Examine the convergence behaviour of training and cross-validation errors.
+
+**Outcome:** A comprehensive experimental investigation of underfitting, overfitting, feature selection, regularization, and learning curves.
+
+---
+
+# 5. Utility Module — `utils.py`
+
+To maintain code modularity, reusability, and readability, a separate Python utility module has been developed.
+
+Instead of repeatedly implementing preprocessing, model training, error calculation, and visualization in every experiment, common operations are centralized into reusable functions.
+
+### Architecture of the Utility Module
+
+| Section | Function | Purpose |
+|---|---|---|
+| Dataset Preparation | `prepare_dataset()` | Load datasets and create train, CV, and test splits. |
+| Common Pipeline | `_make_pipeline()` | Apply standardization, polynomial transformation, and regression. |
+| Error Calculation | `_calculate_errors()` | Calculate training and CV RMSE. |
+| Visualization | `plot_train_cv_errors()` | Plot training and CV RMSE against experimental parameters. |
+| Feature Variation | `train_plot_diff_datasets()` | Compare different feature configurations. |
+| Regularization Variation | `train_plot_reg_params()` | Study Ridge regularization strength. |
+| Learning Curve | `train_plot_learning_curve()` | Investigate training sample-size variation. |
+
+### Preprocessing Pipeline
+
+The utility module implements the following preprocessing sequence:
+
+$$
+X \rightarrow \text{StandardScaler}
+$$
+
+$$
+\rightarrow \text{PolynomialFeatures}
+$$
+
+$$
+\rightarrow \text{StandardScaler}
+$$
+
+$$
+\rightarrow \text{Regression Model}
+$$
+
+The transformations are implemented through Scikit-learn's `Pipeline`, ensuring that preprocessing parameters are learned from training data only.
+
+### Advantages
+
+- Code reusability and modularity.
+- Consistent preprocessing and evaluation.
+- Reduced code duplication.
+- Easier experimentation with different datasets and parameters.
+- Leakage-safe model training and evaluation.
+
+---
+
+# 6. Technologies & Libraries Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Primary programming language. |
+| NumPy | Numerical operations and array manipulation. |
+| Pandas | Dataset loading, cleaning, and manipulation. |
+| Matplotlib | Data visualization and experimental plotting. |
+| Seaborn | Exploratory data visualization. |
+| Scikit-learn | Regression models, preprocessing, pipelines, and evaluation. |
+| Jupyter Notebook | Interactive experimentation and documentation. |
+| Git & GitHub | Version control and project management. |
+
+---
+
+# 7. Key Machine Learning Concepts Explored
+
+Throughout this project, the following concepts are explored practically:
+
+1. Exploratory Data Analysis and Feature Engineering.
+2. Data Transformation and Feature Scaling.
+3. Linear Regression and Polynomial Regression.
+4. Model Complexity and Generalization.
+5. Training, Cross-Validation, and Test Sets.
+6. Underfitting and High Bias.
+7. Overfitting and High Variance.
+8. Bias-Variance Trade-off.
+9. Ridge Regression and L2 Regularization.
+10. Feature Selection and Feature Representation.
+11. Learning Curves and Training Sample Size.
+12. Regression Evaluation Metrics.
+
+---
+
+# 8. Key Experimental Takeaways
+
+The experiments highlight several important observations:
+
+- Increasing polynomial degree can improve predictive performance initially, but excessive complexity may cause severe overfitting.
+- Adding more features does not necessarily improve generalization.
+- Strong regularization can restrict model flexibility and introduce high bias.
+- Removing unnecessary features can substantially improve generalization in polynomial models.
+- Increasing training sample size can reduce variance and improve predictive stability.
+- The best model configuration should be selected using cross-validation performance rather than training performance alone.
+
+An important principle throughout the project is that experimental results should be interpreted based on actual observations rather than forcing them to follow theoretical expectations.
+
+---
+
+# 9. Installation & Execution
+
+### Prerequisites
+
+- Python 3.10 or later.
+- Jupyter Notebook or VS Code with Jupyter support.
+- Git.
+
+### Step 1 — Clone the Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+### Step 2 — Navigate to the Project Directory
+
+```bash
+cd ML_Proj1
+```
+
+### Step 3 — Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment:
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 4 — Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 5 — Run the Notebooks
+
+Execute the notebooks in the following order:
+
+1. `01_Data_Preprocessing_EDA.ipynb`
+2. `02_Model_Training.ipynb`
+3. `03_Model_Evaluation_Bias_Variance.ipynb`
+
+Ensure that the `Data/` directory contains the required CSV files and that `utils.py` is accessible from the notebooks.
+
+---
+
+# 10. Final Project Summary
+
+This project provides a practical exploration of the complete regression modelling workflow, from initial dataset understanding and feature engineering to model training, evaluation, and experimental bias-variance analysis.
+
+The emphasis is not simply on obtaining the lowest possible prediction error, but on understanding why a model performs well or poorly under different configurations.
+
+Through polynomial degree variation, feature-set comparison, Ridge regularization, and learning-curve analysis, the project demonstrates how different modelling decisions influence predictive performance and generalization.
+
+**The central takeaway is that successful Machine Learning modelling is not merely about increasing model complexity or minimizing training error; it is about finding an appropriate balance between model flexibility, available information, regularization, and generalization.**
+
+---
+
+## Author
+
+**Akinchan Nayek**
+
+Instrumentation & Electronics Engineering  
+Jadavpur University
+
+**Interests:** Machine Learning | Deep Learning | Data Science | Generative AI
+
+---
+
+*This project was developed as an intermediate-level hands-on exploration of regression modelling, experimental model evaluation, and the bias-variance trade-off.*
