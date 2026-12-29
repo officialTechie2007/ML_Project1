@@ -258,9 +258,9 @@ Investigate nonlinear relationships by introducing polynomial features.
 The general polynomial regression representation is:
 
 $$
-\hat{y} = b + \sum_i w_i x_i
-+ \sum_{i,j} w_{ij}x_ix_j + \cdots
+\hat{y} = b + \sum_i w_i x_i + \sum_{i,j} w_{ij} x_i x_j + \cdots
 $$
+
 
 Different polynomial degrees are investigated to understand how increasing model flexibility affects predictive performance.
 
