@@ -93,14 +93,16 @@ def prepare_dataset(
         "total_rooms",
         "total_bedrooms",
         "population",
-        "households"
+        "households",
+        "median_income"
     ]
 
     log_features = [
         "total_rooms_log",
         "total_bedrooms_log",
         "population_log",
-        "households_log"
+        "households_log",
+        "median_income_log"
     ]
 
     # Validate the target and required transformed features.

@@ -131,18 +131,20 @@ This notebook focuses on understanding the dataset, identifying data quality iss
 - Visualize correlation matrices using heatmaps.
 - Identify potential multicollinearity and redundant information.
 
+
 ### 4.4 Feature Engineering
 
-Feature engineering is performed to improve the representation of the available information.
+Feature engineering is performed to improve the representation of available information and investigate its impact on regression performance.
 
 **Log Transformation**
 
-The following features are transformed using `np.log1p()`:
+The following five numerical features are transformed using `np.log1p()`:
 
 - `total_rooms`
 - `total_bedrooms`
 - `population`
 - `households`
+- `median_income`
 
 The corresponding transformed features are:
 
@@ -150,6 +152,7 @@ The corresponding transformed features are:
 - `total_bedrooms_log`
 - `population_log`
 - `households_log`
+- `median_income_log`
 
 The transformation is:
 
@@ -157,7 +160,24 @@ $$
 X_{\text{log}} = \log(1+X)
 $$
 
-This helps reduce right-skewness and compress large numerical values.
+This helps reduce positive skewness and compress extreme numerical values.
+
+**Outlier Treatment**
+
+After distribution transformation, the IQR method is applied to the five log-transformed features. Extreme observations are capped using the calculated lower and upper boundaries (Winsorization), rather than removing entire records.
+
+**Additional Feature Creation**
+
+Three ratio-based features are also introduced:
+
+- `rooms_per_household`
+- `bedrooms_per_room`
+- `population_per_household`
+
+These features provide meaningful housing characteristics derived from existing numerical attributes.
+
+The resulting feature configurations are used in subsequent experiments to investigate the effects of feature representation and additional feature engineering on regression performance.
+
 
 **Additional Feature Creation**
 
