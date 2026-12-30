@@ -6,6 +6,18 @@ Rather than focusing solely on predictive accuracy, this project emphasizes unde
 
 ---
 
+## Google Colab Notebooks
+
+The complete project is available in Google Colab for interactive execution and experimentation.
+
+| Notebook | Description | Colab |
+|---|---|---|
+| 01 | Data Preprocessing & EDA | [Open in Colab](https://colab.research.google.com/github/officialTechie2007/ML_Project1/blob/main/01_Data_Preprocessing_EDA.ipynb) |
+| 02 | Model Training | [Open in Colab](https://colab.research.google.com/github/officialTechie2007/ML_Project1/blob/main/02_Model_Training.ipynb) |
+| 03 | Model Evaluation & Bias-Variance Analysis | [Open in Colab](https://colab.research.google.com/github/officialTechie2007/ML_Project1/blob/main/03_Model_Evaluation_Bias_Variance.ipynb) |
+
+---
+
 ## 1. Project Overview
 
 The primary objective of this project is to develop a regression-based predictive model for estimating median house values in California and experimentally investigate the factors affecting its predictive performance.
